@@ -1,0 +1,14 @@
+[deploy]
+startCommand = "node server.js"
+
+# Map Railway MySQL service variables to the env vars this app expects.
+# These reference variables are resolved by Railway at deploy time and
+# ensure the correct credentials from the linked MySQL service are used.
+# If you set these manually in the Railway dashboard, use the reference
+# syntax: ${{MySQL.MYSQLUSER}}, ${{MySQL.MYSQLPASSWORD}}, etc.
+[deploy.environmentVariables]
+DB_HOST     = "${{MySQL.MYSQLHOST}}"
+DB_PORT     = "${{MySQL.MYSQLPORT}}"
+DB_USER     = "${{MySQL.MYSQLUSER}}"
+DB_PASSWORD = "${{MySQL.MYSQLPASSWORD}}"
+DB_NAME     = "${{MySQL.MYSQLDATABASE}}"
